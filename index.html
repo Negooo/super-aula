@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 1.2: Análise de Malware e Ataques a Redes | CompTIA Security+</title>
+    <style>
+        /* CSS Básico - Mesmos estilos da Aula 1.1 para consistência */
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 20px; background-color: #f4f4f9; color: #333; }
+        .container { max-width: 900px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); }
+        h1 { color: #007bff; border-bottom: 3px solid #007bff; padding-bottom: 10px; margin-bottom: 25px; }
+        h2 { color: #333; margin-top: 30px; border-left: 5px solid #ffc107; padding-left: 10px; }
+        h3 { color: #555; margin-top: 20px; }
+        p, ul, ol { margin-bottom: 15px; }
+        ul { list-style-type: disc; margin-left: 20px; }
+        .table-container { overflow-x: auto; margin-top: 20px; margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { border: 1px solid #ddd; padding: 12px; vertical-align: top; }
+        th { background-color: #007bff; color: white; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .key-points { background-color: #e9ecef; padding: 20px; border-radius: 6px; border-left: 5px solid #28a745; margin-top: 30px; }
+        .key-points h3 { color: #28a745; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Módulo 1: Ameaças, Ataques e Vulnerabilidades</h1>
+        <h2>📝 Aula 1.2: Análise de Malware e Software Malicioso</h2>
+
+        <h3>**Definição e Categorização de Malware**</h3>
+        <p><strong>Malware (Malicious Software)</strong> é qualquer software projetado para causar danos, obter acesso não autorizado ou perturbar a operação normal do sistema.</p>
+
+        <h4>Tipos Essenciais de Malware:</h4>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Mecanismo e Objetivo</th>
+                        <th>Exemplo de Defesa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Vírus</strong></td>
+                        <td>Requer um hospedeiro (arquivo) para se replicar. Executa quando o arquivo hospedeiro é aberto.</td>
+                        <td>Antivírus/Endpoint Protection (EPP).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Worm (Verme)</strong></td>
+                        <td>Não precisa de hospedeiro. Autônomo e se espalha através de redes e vulnerabilidades (ex: e-mail, compartilhamento de rede).</td>
+                        <td>Patches de segurança e segmentação de rede.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ransomware</strong></td>
+                        <td>Criptografa dados ou bloqueia o acesso ao sistema, exigindo pagamento (resgate) para restaurar.</td>
+                        <td>Backups offline/imutáveis e treinamento anti-phishing.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Spyware</strong></td>
+                        <td>Coleta informações secretamente (credenciais, histórico de navegação) e as envia para um atacante.</td>
+                        <td>EDR (Endpoint Detection and Response) e DLP.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rootkit</strong></td>
+                        <td>Projetado para ganhar acesso no nível de *root* (Kernel) e ocultar sua presença e as ações de outros malwares, dificultando a detecção.</td>
+                        <td>Scanner de integridade do sistema e boot seguro (UEFI).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Trojan (Cavalo de Troia)</strong></td>
+                        <td>Disfarçado de software legítimo (ex: um jogo ou utilitário) para enganar o usuário e ganhar acesso inicial. Não se replica.</td>
+                        <td>Whitelisting de aplicativos e reputação de downloads.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Logic Bomb</strong></td>
+                        <td>Código malicioso que executa apenas quando uma condição predefinida é satisfeita (ex: data específica, remoção de um funcionário).</td>
+                        <td>Revisão de código e segregação de deveres.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Botnet</strong></td>
+                        <td>Rede de dispositivos infectados (bots) sob controle centralizado (C2 - Command and Control) para realizar ataques coordenados (ex: DDoS).</td>
+                        <td>Monitoramento de tráfego de saída (Firewall) e reputação de IPs.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>**Conceitos de Persistência e Evasão**</h3>
+        <ul>
+            <li><strong>Polimórfico e Metamórfico:</strong> Malwares que mudam seu código (assinatura) para evadir detecção por antivírus baseados em assinatura.</li>
+            <li><strong>Stealth (Furtividade):</strong> Ocultação de processos e arquivos nos sistemas operacionais.</li>
+            <li><strong>Armored Virus:</strong> Código que torna a análise e engenharia reversa mais difícil para analistas de malware.</li>
+        </ul>
+        
+        <div class="key-points">
+            <h3>🎯 Pontos-Chave para o Quiz de Progressão</h3>
+            <p><strong>Atenção mentor(a):</strong> Utilize estes pontos para criar as perguntas do quiz de aprovação. O aluno deve dominar:</p>
+            <ol>
+                <li>A diferença funcional crucial entre um **Vírus** e um **Worm** (necessidade de hospedeiro).</li>
+                <li>O principal vetor de ataque do **Ransomware** e a melhor defesa não-técnica.</li>
+                <li>Qual malware tem como objetivo principal **esconder outros** e opera no nível do kernel (**Rootkit**).</li>
+                <li>O objetivo de um ataque **Botnet** (controle C2 e uso para DDoS).</li>
+                <li>A definição de malware **Polimórfico** (evasão de assinatura).</li>
+            </ol>
+            <p><strong>REQUISITO DE AVANÇO:</strong> O aluno só avança para a Aula 1.3 após atingir a pontuação mínima neste quiz.</p>
+        </div>
+    </div>
+</body>
+</html>
